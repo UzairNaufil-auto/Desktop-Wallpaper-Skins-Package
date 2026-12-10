@@ -1,0 +1,65 @@
+CREATE YOUR OWN DESKTOP SKIN - PROMPT TEMPLATE
+==============================================
+
+How to use
+1. Replace every [PLACEHOLDER] in capital letters with your own idea. The
+   text in (brackets after it) is only an example. Delete the example.
+2. Delete any line you do not want (for example the long-idle behaviour).
+3. Paste everything from the START line to the END line into an AI model.
+   If the model accepts images, attach a sketch of your character.
+4. Save the reply as index.html and double-click it to test in a browser.
+   Add ?debug to the address to see the state and frame time.
+5. To use it as a live wallpaper, load index.html in Lively Wallpaper.
+   To get a settings panel, also create a LivelyProperties.json
+   (open any skin zip and look at wallpaper/LivelyProperties.json for the format).
+
+Tips
+- Be specific about shapes, colours and materials. Vague words give vague art.
+- Keep the "GENERAL REQUIREMENTS" and "CODE QUALITY" sections unchanged. They
+  keep the result light enough to run without a dedicated graphics card.
+- Results vary. If something is wrong, ask the model to fix only that part.
+- Start with fewer behaviours, test them, then add more.
+
+
+----- PROMPT START -----
+
+Build a single, self-contained HTML file (HTML + CSS + JavaScript in one file, no external libraries, no network requests, no build step) that renders an interactive full-screen animated desktop wallpaper on an HTML5 canvas. Output ONLY the complete code in one code block, with no explanation before or after it.
+
+GENERAL REQUIREMENTS
+- Full-viewport <canvas> (100vw x 100vh), redrawn with requestAnimationFrame, capped at about 30 fps.
+- Must run smoothly on a computer WITHOUT a dedicated GPU. Pre-render static art once onto offscreen canvases and reuse it. Keep particle counts small (under about 150 total). Do not use per-frame shadowBlur or CSS filters. Render at a reduced internal resolution if the screen is wider than about 1152 px.
+- Handle window resize.
+- Use mousemove for the cursor and mousedown/click for clicks. Do not rely on touch.
+- Include a debug toggle (add ?debug to the URL) that shows the current state, idle time and frame time.
+
+THE CHARACTER
+- Concept: [CHARACTER_OR_OBJECT] (example: a robot spider, a floating jellyfish drone, a one-eyed lighthouse)
+- Body: [BODY_SHAPE_AND_MATERIAL] (example: a flat-topped hexagon of grey metal with a thick black outline)
+- Main feature: [FOCAL_FEATURE] (example: a glowing red eye with two rotating rings and armoured eyelids)
+- Limbs or moving parts: [NUMBER_AND_TYPE_OF_LIMBS] (example: six tapered spider legs with upward elbows)
+- What the limbs end in: [TOOLS_OR_HANDS] (example: claws plus a spinning grinder disc)
+- Extra parts: [EXTRA_PARTS] (example: a long segmented power cable going off the top of the screen, simulated as a rope that swings)
+- Wear, damage and details: [DETAILS] (example: rust, scratches, cracks that spark, hanging wires, rivets)
+- Colours: main [MAIN_COLOUR], accent [ACCENT_COLOUR], glow [GLOW_COLOUR]
+- Background: [BACKGROUND] (example: dark red gradient with faint grid, vignette and scanlines)
+
+BEHAVIOUR (state machine)
+1. FOLLOW (cursor moving): [FOLLOW_BEHAVIOUR] (example: the eye and body follow the cursor with easing and the body sways slightly)
+2. CLICK: [CLICK_BEHAVIOUR] (example: the two nearest arms lunge at the click point, sparks burst, it blinks)
+3. AFTER A CLICK, for [SECONDS_AFTER_CLICK] seconds: [AFTER_CLICK_BEHAVIOUR] (example: it sweeps left and right and looks around)
+4. IDLE (cursor still for [IDLE_SECONDS] seconds): [IDLE_BEHAVIOUR] (example: it grinds scrap metal with sparks)
+5. LONG IDLE (after [LONG_IDLE_SECONDS] more seconds): [LONG_IDLE_BEHAVIOUR] (example: the eye loses focus and blinks rapidly, then carries on)
+Any cursor movement or click leaves the idle states.
+
+VISUAL EFFECTS (cheap ones only)
+- [EFFECT_1] (example: sparks as short additive streaks with gravity)
+- [EFFECT_2] (example: a glitch effect made from a few sliced, offset copies of the canvas when a spike value rises)
+- [EFFECT_3] (example: a few tiny drifting dust dots)
+- Adaptive quality: if frames are consistently late, automatically reduce particle counts.
+
+CODE QUALITY
+- Put all tunable values (timings, colours, effect amount) in one config object at the top.
+- Comment each major section briefly.
+- No console errors. Make sure every state works and nothing throws if the mouse never moves.
+
+----- PROMPT END -----

@@ -1,0 +1,61 @@
+DESKTOP WALLPAPER SKINS PACKAGE - PROMPTS
+==========================================
+
+Each section below is the exact prompt used to recreate one skin with an AI
+model. Paste the whole section (from the START line to the END line) into the
+model. If the model accepts images, attach your own reference sketch too.
+
+Notes
+- Results vary between models and between runs. Expect to iterate.
+- Save the output as index.html and double-click it to test in a browser.
+  Add ?debug to the address to see the state and frame time.
+- To use it as a live wallpaper, load the file in Lively Wallpaper.
+- To make your own skin, use CREATE-YOUR-OWN-SKIN.txt instead.
+- The finished skins are in the skins/ folder (one zip per skin).
+- When a new skin is added to the package, a new section is added below.
+
+
+##########################################################################
+SKIN 1: SPIDER UNIT
+##########################################################################
+
+----- PROMPT START -----
+
+Build a single, self-contained HTML file (HTML + CSS + JavaScript in one file, no external libraries, no network requests, no build step) that renders an interactive full-screen animated "robot spider" on an HTML5 canvas. Output ONLY the complete code in one code block, with no explanation before or after it.
+
+GENERAL REQUIREMENTS
+- Full-viewport <canvas> (100vw x 100vh), redrawn with requestAnimationFrame, capped at about 30 fps.
+- Must run smoothly on a computer WITHOUT a dedicated GPU. Pre-render static art (body texture, background, sprites) once onto offscreen canvases and reuse them. Keep particle counts small (under about 150 total). Do not use per-frame shadowBlur or CSS filters. Render at a reduced internal resolution if the screen is wider than about 1152 px.
+- Handle window resize.
+- Use mousemove for the cursor and mousedown/click for clicks. Do not rely on touch.
+- Include a debug toggle (add ?debug to the URL) that shows the current state, idle time and frame time.
+
+THE CREATURE
+- Centre of the screen: a flat-topped hexagonal grey metal body with a thick black outline. Inside it is a circular plate, and inside that a glowing red eye (outer red disc, a thin dark ring, a bright red-white centre dot).
+- Six long arms/legs radiate from the hexagon: two on the upper left, one on the left, one on the lower left, mirrored on the right. Each arm has two tapered black segments with a sharp elbow that points upward, like a spider leg. Compute the pose with 2-segment inverse kinematics so the hands can reach any target within range.
+- Where each arm meets the hexagon, add a small metal ball joint (a sphere with highlight, rust patches and a dark socket ring).
+- Each arm ends in a hand with two curved claw blades that open and close, plus a small spinning grinder disc with teeth mounted at the wrist.
+- From the top of the hexagon, a long segmented red-brown "power spine" goes up and off the top of the screen. Simulate it as a verlet rope with about 10 nodes pinned at both ends (top anchor off-screen, bottom on the body) so it swings and whips when the body moves. It has round jointed segments, two small junction boxes with blinking lights, and five thin coloured wires (black, copper, red, blue, yellow) twisting around it.
+- Add 3 or 4 loose wires hanging from the body edges as short verlet chains with gravity. Their ends occasionally spark.
+- The face and body must look worn: rust blotches, drips, scratches, cracks, rivets, panel seams, cables crossing the face, and a damaged crack that emits random sparks.
+- Eyelids: two armoured plates that close over the eye for blinking and squinting.
+- The eye has two rotating servo rings behind the red lens, and the lens "hunts focus" (rings spin, core pulses and zooms) after the cursor starts moving or after a click.
+
+BEHAVIOUR (state machine)
+1. TRACKING: the eye and body follow the cursor smoothly with easing. The body swings slightly on its spine like a spring-damper pendulum. Hands drift slightly toward the cursor. It blinks naturally every 3 to 7 seconds.
+2. ATTACK (on click): the two arms nearest the click wind back for about 100 ms, then lunge to the click point, claws snap shut, grinders rev up, sparks burst from the impact point, the body lunges toward the click, and it blinks. After about 700 ms it moves to SWEEP.
+3. SWEEP (about 3.5 s): the body swings left and right along the spine, the eye looks around in a wide Lissajous path, and the arms sweep in arcs with claws opening and closing. Then it returns to TRACKING (or GRIND if the cursor has been still).
+4. GRIND (when the cursor has not moved for about 5 s): four scrap metal slabs are drawn near the bottom and sides of the screen. Two or three arms press their spinning grinders against the slabs with a tiny high-frequency jitter, throwing sparks and a glowing contact point. Every 4 to 6 seconds it switches which slabs it grinds. The eye looks at the work and slowly squints. After about 18 s of grinding it loses focus: a burst of 6 rapid blinks with a glitch effect, then it carries on. Any cursor movement or click leaves this state.
+
+VISUAL EFFECTS (cheap ones only)
+- Background: dark red radial gradient with faint horizontal bars and a grid, plus a baked vignette and scanlines. Provide a variable at the top of the code to switch to a pale paper-white background (like a line drawing) or a near-black one.
+- Glitch effect: when a "spike" value rises (on clicks, blinks and bursts), copy a few random horizontal slices of the canvas with a sideways offset and draw some red noise bars. Take one snapshot of the canvas per frame and draw the slices from it; do not draw the canvas onto itself repeatedly.
+- Sparks: short additive streaks with gravity. Dust: a few tiny drifting dots.
+- Adaptive quality: if frames are consistently late, automatically reduce the particle counts.
+
+CODE QUALITY
+- Put all tunable values (timings, colours, effect amount) in one config object at the top.
+- Comment each major section briefly.
+- No console errors. Test mentally that every state works and that nothing throws if the mouse never moves.
+
+----- PROMPT END -----

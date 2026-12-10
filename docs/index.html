@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop Wallpaper Skins Package</title>
+<meta name="description" content="Interactive animated desktop wallpapers in plain HTML, CSS and JavaScript for Lively Wallpaper. Live demo of the Spider Unit skin.">
+<style>
+  :root { --bg: #14100c; --panel: #1d1712; --line: #3a2d1f; --gold: #d4a63a; --gold-2: #f0cf7a; --text: #eadfce; --muted: #a99a84; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; }
+  a { color: var(--gold-2); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+  header { padding: 56px 0 26px; }
+  .tag { display: inline-block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--line); padding: 4px 10px; border-radius: 99px; }
+  h1 { font-size: clamp(30px, 5vw, 52px); line-height: 1.1; margin: 16px 0 12px; color: var(--gold-2); }
+  header p { max-width: 720px; color: var(--muted); margin: 0 0 22px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 11px 20px; border-radius: 8px; text-decoration: none; font-weight: 600; border: 1px solid var(--gold); }
+  .btn.primary { background: var(--gold); color: #1a1208; }
+  .btn.ghost { color: var(--gold-2); }
+  .demo { margin: 26px 0 8px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #000; position: relative; aspect-ratio: 16 / 9; }
+  .demo iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .hint { color: var(--muted); font-size: 14px; margin: 8px 2px 0; }
+  section { padding: 38px 0 6px; }
+  h2 { font-size: 26px; margin: 0 0 14px; color: var(--gold-2); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 17px; color: var(--gold); }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  ol { padding-left: 22px; } li { margin: 6px 0; }
+  code { background: var(--panel); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; font-size: 14px; color: var(--gold-2); }
+  footer { margin-top: 44px; padding: 26px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="tag">Free to use - Lively Wallpaper</span>
+    <h1>Desktop Wallpaper Skins Package</h1>
+    <p>A growing collection of interactive animated desktop wallpapers, each a single HTML file built with Canvas 2D. They react to your cursor, run without a dedicated GPU, and load straight into Lively Wallpaper.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/UzairNaufil-auto/Desktop-Wallpaper-Skins-Package" target="_blank" rel="noopener">View on GitHub</a>
+      <a class="btn ghost" href="#how">How to install</a>
+      <a class="btn ghost" href="#make">Make your own</a>
+    </div>
+  </header>
+
+  <div class="demo"><iframe src="spider-unit/index.html" title="Spider Unit live demo" loading="lazy"></iframe></div>
+  <p class="hint">Live demo of the <strong>Spider Unit</strong> skin. Move your mouse over it, click to make it attack, then keep still for a few seconds to watch it grind scrap.</p>
+
+  <section>
+    <h2>Spider Unit</h2>
+    <div class="grid">
+      <div class="card"><h3>Tracks your cursor</h3><p>The eye and body follow the cursor. The body swings on a physically simulated power spine.</p></div>
+      <div class="card"><h3>Attacks on click</h3><p>The two nearest arms wind back and lunge at the click, with snapping claws, revving grinders and sparks.</p></div>
+      <div class="card"><h3>Sweeps and searches</h3><p>After an attack it swings along the spine and looks around, probing with its arms.</p></div>
+      <div class="card"><h3>Grinds when idle</h3><p>Leave the mouse alone and it grinds scrap slabs. After a while its eye loses focus and blinks rapidly.</p></div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>Install in Lively</h2>
+    <ol>
+      <li>Install <a href="https://www.rocksdanister.com/lively/" target="_blank" rel="noopener">Lively Wallpaper</a> (free, open source, Windows).</li>
+      <li>Download the skin zip from the <code>skins</code> folder on GitHub and unzip it somewhere permanent.</li>
+      <li>In Lively click <strong>+</strong>, then <strong>Browse</strong>, and select <code>wallpaper/index.html</code> from the unzipped folder.</li>
+      <li>Right-click the wallpaper, choose <strong>Customise</strong>, and adjust timings, colours, glitch and effects.</li>
+    </ol>
+    <p class="hint">The wallpaper is only visible when your desktop is exposed. Mouse input depends on Lively forwarding it to the wallpaper.</p>
+  </section>
+
+  <section id="make">
+    <h2>Make your own skin</h2>
+    <p>The repository includes <code>PROMPTS.txt</code> (the exact prompt used to recreate Spider Unit) and <code>CREATE-YOUR-OWN-SKIN.txt</code> (a fill-in-the-blanks template). Replace the placeholders with your own character, colours and behaviours, give it to an AI model, and load the resulting <code>index.html</code> into Lively. AI output varies, so expect to iterate.</p>
+  </section>
+
+  <footer>Built by Uzair Naufil. Free to use and modify, not for resale. See the license in the repository.</footer>
+</div>
+</body>
+</html>

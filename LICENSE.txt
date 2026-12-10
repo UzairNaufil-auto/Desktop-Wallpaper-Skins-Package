@@ -1,0 +1,59 @@
+DESKTOP WALLPAPER SKINS LICENSE (FREE USE, MODIFY, NO RESALE)
+
+Copyright (c) 2026 Uzair Naufil. All rights reserved except as granted below.
+
+This license applies to the Desktop Wallpaper Skins Package (the guides, prompt
+files, demo website and every skin it contains) and to every file in this
+repository (the "Work"). Each skin zip also carries its own copy of this
+license. It is NOT an open-source license.
+
+1. WHAT YOU MAY DO
+   You may, free of charge and without asking permission:
+   a) use the Work however you like, on any number of your own devices,
+      including personal, educational and business use;
+   b) copy the Work;
+   c) modify the Work and make your own versions of it (derivative works);
+   d) share the Work, or your modified versions, with other people for free,
+      provided you follow section 3.
+
+2. WHAT YOU MAY NOT DO
+   You may not sell, resell, rent, lease or sublicense the Work, or any
+   modified version of it, for money or other compensation. This includes,
+   without limitation:
+   a) selling it on any store, marketplace or website, or through any
+      subscription, membership or paid-access service;
+   b) including it in a paid product, bundle, template pack, course or service
+      that is sold to others;
+   c) charging a fee for access to, or distribution of, the Work or a
+      modified version of it;
+   d) claiming that you wrote the original Work.
+
+3. CONDITIONS FOR SHARING
+   When you share the Work or a modified version, you must:
+   a) keep this license file and the copyright notice with it;
+   b) credit the original author (Uzair Naufil);
+   c) state clearly that your version has been modified, if it has.
+
+4. RESALE AND COMMERCIAL DISTRIBUTION
+   If you want to sell or commercially distribute the Work or a modified
+   version of it, you must first contact the author to discuss terms and
+   obtain written permission:
+
+   Email:   uzairnaufil0@gmail.com
+   Website: https://uzairnaufil.netlify.app
+
+5. OWNERSHIP
+   The Work remains the property of the author. This license grants you
+   permission to use it as described above and does not transfer ownership.
+
+6. TERMINATION
+   If you break these terms, your permission to use the Work under this
+   license ends automatically. You may regain it only with the author's
+   written agreement.
+
+7. NO WARRANTY
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL
+   THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING
+   FROM, OUT OF OR IN CONNECTION WITH THE WORK OR ITS USE.
